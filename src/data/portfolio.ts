@@ -83,6 +83,7 @@ export const projects: {
 export const experience = [
   {
     org: "State Farm",
+    logo: `${import.meta.env.BASE_URL}logos/statefarm.png`,
     role: "Software Engineering Intern",
     kind: "Internship",
     dates: "May – Aug 2026",
@@ -97,6 +98,7 @@ export const experience = [
   },
   {
     org: "UT Arlington",
+    logo: `${import.meta.env.BASE_URL}logos/uta.png`,
     role: "Student Assistant",
     kind: "Campus",
     dates: "Jan – May 2026",

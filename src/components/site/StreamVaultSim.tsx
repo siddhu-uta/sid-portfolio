@@ -21,10 +21,18 @@ const label: Record<Status, string> = {
   skipped: "duplicate, skipped",
 };
 
+const seed: [string, string][] = [
+  ["3a7f", "order.created"],
+  ["91c2", "payment.captured"],
+  ["c04e", "user.signed_up"],
+  ["5d18", "invoice.sent"],
+  ["e6b9", "item.shipped"],
+];
+
 const initial: State = {
-  events: [],
-  stats: { received: 0, stored: 0, retries: 0, dlq: 0, skipped: 0 },
-  seq: 0,
+  events: seed.map(([id, type], i) => ({ key: i, id, type, status: "stored", attempts: 1, poison: false })),
+  stats: { received: seed.length, stored: seed.length, retries: 0, dlq: 0, skipped: 0 },
+  seq: seed.length,
   poisonNext: false,
 };
 

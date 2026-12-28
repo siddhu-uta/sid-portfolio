@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowDown, ArrowUpRight, Check, Copy, Menu, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, Plus } from "lucide-react";
 import { education, experience, profile, projects, toolbox, type ProjectKey } from "@/data/portfolio";
 import StackDiagram from "@/components/site/StackDiagram";
 import ContextFlowSim from "@/components/site/ContextFlowSim";
@@ -14,31 +14,7 @@ const sims: Record<ProjectKey, () => JSX.Element> = {
   commerce: CommerceSim,
 };
 
-const nav = [
-  ["Work", "work"],
-  ["Experience", "experience"],
-  ["About", "about"],
-  ["Contact", "contact"],
-];
-
-function useLocalTime() {
-  const fmt = () =>
-    new Intl.DateTimeFormat("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      timeZone: profile.timezone,
-      timeZoneName: "short",
-    }).format(new Date());
-  const [time, setTime] = useState(fmt);
-  useEffect(() => {
-    const t = setInterval(() => setTime(fmt()), 20_000);
-    return () => clearInterval(t);
-  }, []);
-  return time;
-}
-
 function Header() {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -47,40 +23,20 @@ function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`topbar ${scrolled ? "scrolled" : ""} ${open ? "open" : ""}`}>
+    <header className={`topbar ${scrolled ? "scrolled" : ""}`}>
       <a className="brand" href="#top" aria-label="Sid, back to top">
         sid<span>_</span>
       </a>
-      <nav aria-label="Main" className="topnav">
-        {nav.map(([label, id], i) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
-            <sup>0{i + 1}</sup>
-            {label}
-          </a>
-        ))}
-        <a className="btn btn-ink small" href={profile.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-          Résumé <ArrowUpRight size={15} />
-        </a>
-      </nav>
-      <button className="menu" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? <X /> : <Menu />}
-      </button>
+      <a className="btn btn-ink small" href={profile.resume} target="_blank" rel="noreferrer">
+        Résumé <ArrowUpRight size={15} />
+      </a>
     </header>
   );
 }
 
 function Hero() {
-  const time = useLocalTime();
   return (
     <section className="hero wrap" id="top">
-      <div className="meta-row">
-        <span>{profile.name}</span>
-        <span className="hide-sm">{profile.role} · {profile.location}</span>
-        <span>
-          <i className="live-dot" aria-hidden /> Local time {time}
-        </span>
-      </div>
-
       <h1 className="display hero-title" aria-label="Interface to infrastructure.">
         <span className="ht-line ht-1" aria-hidden>Interface</span>
         <span className="ht-line ht-2" aria-hidden>
@@ -103,7 +59,10 @@ function Hero() {
             </a>
           </div>
           <p className="status">
-            <i className="live-dot" aria-hidden /> Open to opportunities · MS CS, UT Arlington ’27
+            <i className="live-dot" aria-hidden />
+            <span>Open to opportunities</span>
+            <span className="status-sep" aria-hidden>·</span>
+            <span>MS CS, UT Arlington ’27</span>
           </p>
         </div>
         <StackDiagram />
@@ -201,7 +160,10 @@ function Experience() {
                 <span>{x.place}</span>
               </div>
               <div className="xp-who">
-                <h3 className="display">{x.org}</h3>
+                <div className="xp-org">
+                  <img className="xp-logo" src={x.logo} alt="" width={44} height={44} loading="lazy" />
+                  <h3 className="display">{x.org}</h3>
+                </div>
                 <p>
                   {x.role} <span className="tag">{x.kind}</span>
                 </p>
