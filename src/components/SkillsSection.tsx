@@ -1,36 +1,36 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Layers, Cloud, Database, Cpu, FlaskConical, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Languages",
-    icon: Code2,
+    accent: "#918df6",
     skills: ["Java", "Python", "C++", "SQL", "TypeScript", "JavaScript"],
   },
   {
     title: "Frameworks",
-    icon: Layers,
+    accent: "#2c78fc",
     skills: ["Spring Boot", "Django", "React", "Node.js", "Express"],
   },
   {
     title: "Cloud & DevOps",
-    icon: Cloud,
+    accent: "#33c758",
     skills: ["AWS", "Docker", "Kubernetes", "Jenkins", "Terraform", "Ansible", "GitHub Actions", "Azure DevOps"],
   },
   {
     title: "Databases",
-    icon: Database,
+    accent: "#d6409f",
     skills: ["PostgreSQL", "DynamoDB", "MongoDB", "Redis", "Supabase"],
   },
   {
     title: "Specialized Areas",
-    icon: Cpu,
+    accent: "#ffa600",
     skills: ["Distributed Systems", "Microservices", "LLMs", "Data Pipelines", "System Design", "REST APIs"],
   },
   {
     title: "Testing & Observability",
-    icon: FlaskConical,
+    accent: "#9580ff",
     skills: ["JUnit", "Mockito", "pytest", "CloudWatch", "Grafana"],
   },
 ];
@@ -40,14 +40,9 @@ const SkillsSection = () => {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="skills" className="py-24 sm:py-32 relative overflow-hidden" ref={ref}>
-      {/* Background */}
-      <div className="absolute inset-0 bg-secondary/20 pointer-events-none" />
-      <div
-        className="absolute bottom-0 left-0 w-64 h-64 rounded-full blur-[100px] opacity-10 pointer-events-none"
-        style={{ background: "hsl(215 50% 62% / 0.08)" }}
-      />
-
+    <section id="skills" className="py-24 sm:py-32 relative overflow-hidden" ref={ref}
+      style={{ background: "#fafafa" }}
+    >
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -55,39 +50,65 @@ const SkillsSection = () => {
           transition={{ duration: 0.6 }}
           className="max-w-5xl mx-auto"
         >
-          <div className="flex items-baseline gap-4 mb-4">
-            <span className="font-mono text-sm font-medium text-muted-foreground/40 tracking-[0.2em] select-none">02 /</span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold">
+          {/* Numbered heading */}
+          <div className="flex items-baseline gap-3 mb-4">
+            <span className="font-mono text-sm font-medium" style={{ color: "var(--color-muted-gray)", letterSpacing: "0.1em" }}>02 /</span>
+            <h2
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold"
+              style={{ color: "var(--color-slate-ink)", letterSpacing: "-0.03em" }}
+            >
               Technical <span className="text-gradient">Skills</span>
             </h2>
           </div>
-          <div className="w-16 h-1 bg-gradient-primary rounded-full mb-12" />
+          <div className="w-12 h-1 rounded-full mb-12 bg-gradient-primary" />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Horizontal category strips */}
+          <div className="space-y-0">
             {skillCategories.map((category, i) => (
               <motion.div
                 key={category.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.09 }}
-                className="group p-6 rounded-2xl glass border border-border/60 hover:border-primary/25 hover:bg-secondary/30 transition-all duration-300"
+                initial={{ opacity: 0, x: -20 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="flex items-center gap-6 py-4"
+                style={{ borderBottom: "1px solid var(--color-light-gray)" }}
               >
-                {/* Card header */}
-                <div className="flex items-center gap-2.5 mb-5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/8 border border-primary/15 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/12 transition-colors duration-200">
-                    <category.icon size={15} className="text-primary" />
-                  </div>
-                  <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider">
+                {/* Category label — fixed width */}
+                <div className="flex items-center gap-2.5 w-44 flex-shrink-0">
+                  <div
+                    className="w-2 h-2 rounded-full flex-shrink-0"
+                    style={{ background: category.accent }}
+                  />
+                  <span
+                    className="text-xs font-bold uppercase tracking-wider"
+                    style={{ color: "var(--color-slate-ink)" }}
+                  >
                     {category.title}
-                  </h3>
+                  </span>
                 </div>
 
-                {/* Skills */}
-                <div className="flex flex-wrap gap-1.5">
+                {/* Skills pills — horizontal scrolling row */}
+                <div className="flex flex-wrap gap-1.5 flex-1">
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-secondary/70 text-secondary-foreground border border-border/50 hover:border-primary/30 hover:text-primary transition-all duration-150 cursor-default"
+                      className="px-3 py-1 text-xs font-semibold border cursor-default transition-all duration-150"
+                      style={{
+                        borderRadius: "9999px",
+                        borderColor: "var(--color-light-gray)",
+                        color: "var(--color-medium-gray)",
+                        background: "#ffffff",
+                      }}
+                      onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLSpanElement).style.borderColor = category.accent;
+                        (e.currentTarget as HTMLSpanElement).style.color = category.accent;
+                        (e.currentTarget as HTMLSpanElement).style.background = `${category.accent}0d`;
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLSpanElement).style.borderColor = "var(--color-light-gray)";
+                        (e.currentTarget as HTMLSpanElement).style.color = "var(--color-medium-gray)";
+                        (e.currentTarget as HTMLSpanElement).style.background = "#ffffff";
+                      }}
                     >
                       {skill}
                     </span>
@@ -99,18 +120,25 @@ const SkillsSection = () => {
 
           {/* Bottom callout */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.65 }}
-            className="mt-10 p-5 rounded-2xl glass border border-border/60 flex items-center gap-4"
+            transition={{ duration: 0.5, delay: 0.6 }}
+            className="mt-8 p-4 rounded-2xl border flex items-center gap-4"
+            style={{
+              borderColor: "var(--color-whisper-purple)",
+              background: "rgba(145,141,246,0.04)",
+            }}
           >
-            <div className="w-9 h-9 rounded-xl bg-primary/8 border border-primary/15 flex items-center justify-center flex-shrink-0">
-              <Sparkles size={16} className="text-primary" />
+            <div
+              className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ background: "rgba(145,141,246,0.12)", color: "var(--color-radiant-violet)" }}
+            >
+              <Sparkles size={14} />
             </div>
-            <p className="text-sm text-muted-foreground">
-              Always exploring new technologies —{" "}
-              <span className="text-foreground font-medium">currently deepening expertise</span> in
-              Kubernetes orchestration, serverless architectures, and LLM-powered engineering tools.
+            <p className="text-sm" style={{ color: "var(--color-medium-gray)" }}>
+              Always exploring —{" "}
+              <span style={{ color: "var(--color-slate-ink)", fontWeight: 600 }}>currently deepening expertise</span>{" "}
+              in Kubernetes orchestration, serverless architectures, and LLM-powered engineering tools.
             </p>
           </motion.div>
         </motion.div>
