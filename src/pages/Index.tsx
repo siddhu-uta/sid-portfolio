@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, Check, Copy, Plus } from "lucide-react";
 import { education, experience, profile, projects, toolbox, type ProjectKey } from "@/data/portfolio";
 import StackDiagram from "@/components/site/StackDiagram";
+import LosslessSim from "@/components/site/LosslessSim";
 import ContextFlowSim from "@/components/site/ContextFlowSim";
 import StreamVaultSim from "@/components/site/StreamVaultSim";
 import CommerceSim from "@/components/site/CommerceSim";
@@ -9,6 +10,7 @@ import Reveal from "@/components/site/Reveal";
 import SectionHead from "@/components/site/SectionHead";
 
 const sims: Record<ProjectKey, () => JSX.Element> = {
+  lossless: LosslessSim,
   contextflow: ContextFlowSim,
   streamvault: StreamVaultSim,
   commerce: CommerceSim,
@@ -73,7 +75,7 @@ function Hero() {
           ["60+", "automated tests written at State Farm"],
           ["40%", "less manual release overhead"],
           ["400+", "documents grounded by ContextFlow"],
-          ["3", "systems built end to end, below"],
+          [String(projects.length), "systems built end to end, below"],
         ].map(([v, l]) => (
           <div key={l}>
             <dt className="display">{v}</dt>
@@ -123,6 +125,17 @@ function Work() {
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
+                  {p.links && (
+                    <ul className="plate-links" aria-label={`${p.name} links`}>
+                      {p.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} target="_blank" rel="noreferrer">
+                            {l.label} <ArrowUpRight size={15} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <details className="howto">
                     <summary>
                       How it’s built <Plus size={18} />

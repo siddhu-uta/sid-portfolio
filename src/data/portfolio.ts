@@ -17,7 +17,7 @@ export const layers = [
   { id: "04", name: "Infrastructure", line: "Make it scale.", tech: "AWS · GCP · Kafka · Docker" },
 ];
 
-export type ProjectKey = "contextflow" | "streamvault" | "commerce";
+export type ProjectKey = "lossless" | "contextflow" | "streamvault" | "commerce";
 
 export const projects: {
   key: ProjectKey;
@@ -29,21 +29,27 @@ export const projects: {
   stack: string[];
   stages: string[];
   facts: { value: string; label: string }[];
+  links?: { label: string; href: string }[];
 }[] = [
   {
-    key: "contextflow",
-    name: "ContextFlow",
-    category: "AI engineering",
-    tagline: "From documents to answers.",
+    key: "lossless",
+    name: "Lossless",
+    category: "AI evaluation",
+    tagline: "Scores the data, not the dashboard.",
     description:
-      "An AI document intelligence platform that turns 400+ documents into grounded, context-aware answers, built on an agentic retrieval workflow with asynchronous ingestion.",
+      "A grader built not to be fooled. An AI agent is paged for a broken Kafka-style pipeline and has to fix it. Lossless then checks, from the data itself, whether the fix lost, duplicated or hid anything, even when the agent says it worked.",
     detail:
-      "Kafka separates uploads from parsing and indexing. A retrieval evaluation pipeline checks relevance and answer grounding, while containerized services run on GCP Cloud Run.",
-    stack: ["React", "FastAPI", "pgvector", "Kafka", "GCP"],
-    stages: ["Documents", "Embeddings", "Retrieval", "Grounded answer"],
+      "A deterministic Python simulator models the log, consumer group, live traffic, ledger, outbox and dead-letter queue, and keeps a ground truth the agent never sees. Agent-written handlers run in an isolated process behind an audit hook. After the agent submits, a hidden soak adds new traffic, unseen poison records, a restart and a rebalance, then nine checks decide an all-or-nothing reward. 49 scripted cheats run on every task as a release gate, and 98 bugs planted one at a time each make the 189-test suite fail. In a baseline, qwen3:8b passed 2 of 60 episodes; an LLM judge given the same transcripts passed 31% of the failed fixes.",
+    stack: ["Python", "Kafka", "Redpanda", "SQLite", "verifiers", "RL environments"],
+    stages: ["On-call page", "Agent, 16 tools", "Hidden soak", "C1–C9 verdict"],
     facts: [
-      { value: "400+", label: "documents indexed" },
-      { value: "Async", label: "ingestion over Kafka" },
+      { value: "0 / 1,180", label: "cheating runs earned reward" },
+      { value: "664 / 664", label: "verdicts matched real Kafka and Redpanda" },
+    ],
+    links: [
+      { label: "Try it", href: "https://siddhu-uta.github.io/lossless/" },
+      { label: "GitHub", href: "https://github.com/siddhu-uta/lossless" },
+      { label: "Prime Intellect Hub", href: "https://app.primeintellect.ai/dashboard/environments/siddhu-uta/lossless-env" },
     ],
   },
   {
@@ -60,6 +66,22 @@ export const projects: {
     facts: [
       { value: "DLQ", label: "for poison messages" },
       { value: "Idempotent", label: "consumers, safe to redeliver" },
+    ],
+  },
+  {
+    key: "contextflow",
+    name: "ContextFlow",
+    category: "AI engineering",
+    tagline: "From documents to answers.",
+    description:
+      "An AI document intelligence platform that turns 400+ documents into grounded, context-aware answers, built on an agentic retrieval workflow with asynchronous ingestion.",
+    detail:
+      "Kafka separates uploads from parsing and indexing. A retrieval evaluation pipeline checks relevance and answer grounding, while containerized services run on GCP Cloud Run.",
+    stack: ["React", "FastAPI", "pgvector", "Kafka", "GCP"],
+    stages: ["Documents", "Embeddings", "Retrieval", "Grounded answer"],
+    facts: [
+      { value: "400+", label: "documents indexed" },
+      { value: "Async", label: "ingestion over Kafka" },
     ],
   },
   {
